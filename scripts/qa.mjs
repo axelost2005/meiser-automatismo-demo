@@ -79,18 +79,45 @@ for (const vp of VIEWPORTS) {
 
   const auditoria = await page.evaluate(() => {
     const r = {};
-    r.scrollHorizontal = document.documentElement.scrollWidth > window.innerWidth + 1;
-    r.anchoDoc = document.documentElement.scrollWidth;
-    r.anchoVentana = window.innerWidth;
+    // `window.innerWidth` no es fiable bajo emulación: el ancho real de la
+    // ventana gráfica es clientWidth. Y la prueba definitiva es intentar
+    // desplazarse en horizontal y ver si el navegador se mueve.
+    const vw = document.documentElement.clientWidth;
 
-    // Elementos que desbordan por la derecha
+    // Chrome headless maqueta los elementos `position: fixed` contra el ancho
+    // real de la ventana, no contra la ventana gráfica emulada. Se ocultan un
+    // instante para que no contaminen la medición.
+    const fijos = [...document.querySelectorAll('body *')].filter(
+      (e) => getComputedStyle(e).position === 'fixed',
+    );
+    const previos = fijos.map((e) => e.style.display);
+    fijos.forEach((e) => (e.style.display = 'none'));
+    r.anchoDoc = document.documentElement.scrollWidth;
+    fijos.forEach((e, i) => (e.style.display = previos[i]));
+
+    r.anchoVentana = vw;
+    r.scrollHorizontal = r.anchoDoc > vw + 1;
+
+    // Elementos que desbordan por la derecha, salvo los que viven dentro de un
+    // contenedor con scroll propio (donde desbordar es intencional).
+    const ignorar = (el) => {
+      for (let p = el; p && p !== document.body; p = p.parentElement) {
+        const cs = getComputedStyle(p);
+        if (cs.position === 'fixed') return true;
+        if (p === el) continue;
+        if (['auto', 'scroll', 'hidden'].includes(cs.overflowX)) return true;
+      }
+      return false;
+    };
+
     r.desbordes = [];
     document.querySelectorAll('body *').forEach((el) => {
       const rect = el.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
-      if (rect.right > window.innerWidth + 2) {
+      if (rect.right > vw + 2) {
         const cs = getComputedStyle(el);
         if (cs.position === 'fixed') return;
+        if (ignorar(el)) return;
         r.desbordes.push(
           `${el.tagName.toLowerCase()}.${(el.className || '').toString().split(' ')[0]} → right ${Math.round(rect.right)}`,
         );

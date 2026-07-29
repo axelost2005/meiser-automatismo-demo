@@ -34,21 +34,23 @@ const css = componentes
     <div class="diag__ui reveal">
       <fieldset class="diag__tabs">
         <legend class="sr-only">Elegí un componente del sistema para ver qué falla puede provocar</legend>
-        {componentes.map((c, i) => (
-          <div class="diag__tabwrap">
-            <input
-              type="radio"
-              name="componente"
-              id={`comp-${i}`}
-              class="sr-only diag__radio"
-              checked={i === 0}
-            />
-            <label for={`comp-${i}`} class="diag__tab" data-tab={i}>
-              <span class="diag__idx mono">{String(i + 1).padStart(2, '0')}</span>
-              {c.nombre}
-            </label>
-          </div>
-        ))}
+        <div class="diag__strip">
+          {componentes.map((c, i) => (
+            <div class="diag__tabwrap">
+              <input
+                type="radio"
+                name="componente"
+                id={`comp-${i}`}
+                class="sr-only diag__radio"
+                checked={i === 0}
+              />
+              <label for={`comp-${i}`} class="diag__tab" data-tab={i}>
+                <span class="diag__idx mono">{String(i + 1).padStart(2, '0')}</span>
+                {c.nombre}
+              </label>
+            </div>
+          ))}
+        </div>
       </fieldset>
 
       <div class="diag__panels" aria-live="polite">
@@ -87,6 +89,9 @@ const css = componentes
 <style>
   .diag__ui {
     display: grid;
+    /* minmax(0,…) evita que la tira deslizable estire la columna y provoque
+       scroll horizontal en toda la página */
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     margin-top: clamp(2.5rem, 5vw, 3.5rem);
     align-items: start;
@@ -98,15 +103,26 @@ const css = componentes
   /* --- Lista de componentes ---
      En móvil es una tira horizontal deslizable: diez filas apiladas obligaban
      a recorrer media pantalla antes de llegar al contenido. */
+  /* El <fieldset> no se lleva bien con `overflow` en varios navegadores:
+     el contenedor deslizable es el div interno. */
   .diag__tabs {
-    display: flex;
-    gap: 0.4rem;
+    display: block;
     border: 0;
     margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+  }
+
+  .diag__strip {
+    display: flex;
+    gap: 0.4rem;
     padding: 0 var(--gutter) 0.5rem;
     margin-inline: calc(-1 * var(--gutter));
-    min-inline-size: 0;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
+    /* Sin `contain`, el ancho desbordado de la tira se filtra al scrollWidth
+       del documento aunque visualmente esté recortado. */
+    contain: paint;
     scroll-snap-type: x proximity;
     scrollbar-width: thin;
     scrollbar-color: var(--ink-700) transparent;
@@ -114,8 +130,9 @@ const css = componentes
   .diag__tabwrap { flex: none; scroll-snap-align: start; }
 
   @media (min-width: 900px) {
-    .diag__tabs {
+    .diag__strip {
       display: grid;
+      gap: 0.4rem;
       overflow: visible;
       padding: 0;
       margin-inline: 0;
