@@ -12,7 +12,15 @@ const base = import.meta.env.BASE_URL;
 <header class="hdr" data-header>
   <div class="hdr__inner wrap">
     <a class="brand" href={base} aria-label={`${business.name} — inicio`}>
-      <Image src={logo} alt="" width={40} height={40} class="brand__mark" loading="eager" />
+      <Image
+        src={logo}
+        alt=""
+        width={40}
+        height={40}
+        densities={[1, 2, 3]}
+        class="brand__mark"
+        loading="eager"
+      />
       <span class="brand__type">
         <span class="brand__name">Meiser</span>
         <span class="brand__sub">Automatismo</span>
