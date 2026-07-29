@@ -1,0 +1,207 @@
+---
+import { componentes } from '../data/site';
+import { waLink } from '../lib/whatsapp';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+const wa = waLink(
+  'Hola, quiero pedir un diagnóstico. El sistema es (portón / cortina) y el síntoma es: ',
+);
+
+/**
+ * Selector sin JavaScript: un grupo de radios + `:has()` decide qué panel se ve.
+ * Las flechas del teclado ya funcionan de forma nativa en un radiogroup.
+ */
+const css = componentes
+  .map(
+    (_, i) => `.diag__ui:has(#comp-${i}:checked) [data-panel="${i}"]{display:block}
+.diag__ui:has(#comp-${i}:checked) [data-tab="${i}"]{background:var(--red-cta);border-color:var(--red-cta);color:#fff}
+.diag__ui:has(#comp-${i}:checked) [data-tab="${i}"] .diag__idx{color:#fff;opacity:.7}`,
+  )
+  .join('\n');
+---
+
+<section id="diagnostico" class="section section--ruled" aria-labelledby="diagnostico-titulo">
+  <div class="wrap">
+    <SectionHead
+      numero="03"
+      eyebrow="Diagnóstico"
+      titulo="El motor no siempre es el culpable"
+      bajada="Un portón que no abre puede tener diez causas distintas, y varias no están en el motor. Por eso primero se mide y se prueba: cambiar piezas a ciegas sale más caro y muchas veces no resuelve nada."
+      id="diagnostico-titulo"
+    />
+
+    <div class="diag__ui reveal">
+      <fieldset class="diag__tabs">
+        <legend class="sr-only">Elegí un componente del sistema para ver qué falla puede provocar</legend>
+        {componentes.map((c, i) => (
+          <div class="diag__tabwrap">
+            <input
+              type="radio"
+              name="componente"
+              id={`comp-${i}`}
+              class="sr-only diag__radio"
+              checked={i === 0}
+            />
+            <label for={`comp-${i}`} class="diag__tab" data-tab={i}>
+              <span class="diag__idx mono">{String(i + 1).padStart(2, '0')}</span>
+              {c.nombre}
+            </label>
+          </div>
+        ))}
+      </fieldset>
+
+      <div class="diag__panels" aria-live="polite">
+        {componentes.map((c, i) => (
+          <article class="diag__panel" data-panel={i}>
+            <p class="diag__sintoma mono">Síntoma típico · {c.sintoma}</p>
+            <h3 class="diag__nombre">{c.nombre}</h3>
+            <p class="diag__texto">{c.texto}</p>
+          </article>
+        ))}
+        <div class="diag__note">
+          <Icon name="alerta" size={18} />
+          <p>
+            Este listado es informativo y sirve para entender por qué conviene diagnosticar antes
+            de reemplazar. El alcance del trabajo sobre cada componente se define caso por caso.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="diag__cta reveal">
+      <p class="diag__ctatext">
+        Si no sabés qué falla, no hace falta que lo adivines. Describí el síntoma y mandanos
+        un video corto del sistema intentando moverse.
+      </p>
+      <a class="btn btn--primary" href={wa} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={18} />
+        Pedir un diagnóstico
+      </a>
+    </div>
+  </div>
+</section>
+
+<style set:html={css}></style>
+
+<style>
+  .diag__ui {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .diag__ui { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 2.5rem; }
+  }
+
+  /* --- Lista de componentes --- */
+  .diag__tabs {
+    display: grid;
+    gap: 0.4rem;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+  }
+
+  .diag__tab {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 44px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--steel-300);
+    cursor: pointer;
+    transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+      color var(--t-fast) var(--ease);
+  }
+  .diag__tab:hover { background: rgb(255 255 255 / 5%); color: var(--paper); }
+  .diag__idx { color: var(--steel-400); font-size: 0.6875rem; letter-spacing: 0.1em; }
+
+  /* El foco vive en el input invisible: lo trasladamos a la etiqueta */
+  .diag__radio:focus-visible + .diag__tab {
+    outline: 2px solid var(--red-text);
+    outline-offset: 2px;
+  }
+
+  /* --- Panel de detalle --- */
+  .diag__panels {
+    position: relative;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid var(--line-strong);
+    background: var(--ink-850);
+    min-height: 100%;
+  }
+  .diag__panels::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: clamp(3rem, 8vw, 5rem);
+    background: var(--red);
+  }
+
+  .diag__panel { display: none; }
+  /* Sin `:has()` se muestran todos: el contenido nunca queda inaccesible */
+  @supports not selector(:has(*)) {
+    .diag__panel { display: block; border-bottom: 1px solid var(--line); padding-bottom: 1.25rem; margin-bottom: 1.25rem; }
+    .diag__tabs { display: none; }
+  }
+
+  .diag__sintoma {
+    color: var(--red-text);
+    letter-spacing: 0.14em;
+    font-size: 0.6875rem;
+  }
+  .diag__nombre {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+    margin-top: 0.7rem;
+  }
+  .diag__texto {
+    margin-top: 1rem;
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    color: var(--steel-300);
+    max-width: 52ch;
+  }
+
+  .diag__note {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--steel-400);
+  }
+  .diag__note svg { color: var(--steel-400); margin-top: 0.15rem; }
+  .diag__note p { margin: 0; }
+
+  /* --- CTA --- */
+  .diag__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding: clamp(1.35rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    background: linear-gradient(90deg, var(--red-wash), transparent 70%);
+  }
+  .diag__ctatext {
+    max-width: 56ch;
+    font-size: var(--fs-sm);
+    color: var(--steel-300);
+    margin: 0;
+  }
+</style>

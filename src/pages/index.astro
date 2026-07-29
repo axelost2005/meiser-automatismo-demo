@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Necesidad from '../components/Necesidad.astro';
+import Servicios from '../components/Servicios.astro';
+import Diagnostico from '../components/Diagnostico.astro';
+import Trabajos from '../components/Trabajos.astro';
+import Proceso from '../components/Proceso.astro';
+import Formulario from '../components/Formulario.astro';
+import Prevencion from '../components/Prevencion.astro';
+import Faq from '../components/Faq.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
+import CtaFlotante from '../components/CtaFlotante.astro';
+---
+
+<Base>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <Necesidad />
+    <Servicios />
+    <Diagnostico />
+    <Trabajos />
+    <Proceso />
+    <Formulario />
+    <Prevencion />
+    <Faq />
+    <Contacto />
+  </main>
+  <Footer />
+  <CtaFlotante />
+</Base>
+
+<script>
+  /* Revelado al entrar en pantalla. Sin JS o con motion reducido el CSS
+     ya deja todo visible, así que esto es puramente aditivo. */
+  const items = document.querySelectorAll<HTMLElement>('.reveal');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.06 },
+    );
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-in'));
+  }
+</script>

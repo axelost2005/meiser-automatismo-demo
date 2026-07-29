@@ -1,0 +1,91 @@
+---
+import { senales } from '../data/site';
+import { waLink } from '../lib/whatsapp';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+const wa = waLink(
+  'Hola, mi sistema todavía funciona pero noté algo raro. Lo que pasa es: ',
+);
+---
+
+<section id="prevencion" class="section section--ruled" aria-labelledby="prevencion-titulo">
+  <div class="wrap">
+    <div class="prev2">
+      <div class="prev2__intro">
+        <SectionHead
+          numero="07"
+          eyebrow="Antes de que se rompa"
+          titulo="Un sistema avisa antes de dejar de andar"
+          bajada="Casi ninguna falla aparece de un día para el otro. Estas son las señales que conviene no dejar pasar: revisarlas a tiempo suele ser más simple y más barato que resolver la rotura."
+          id="prevencion-titulo"
+        />
+        <a class="btn btn--ghost prev2__cta reveal" href={wa} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} />
+          Consultar por una revisión
+        </a>
+      </div>
+
+      <ul class="prev2__list">
+        {senales.map((s, i) => (
+          <li class="senal reveal" style={`--reveal-delay:${i * 50}ms`}>
+            <span class="senal__bar" aria-hidden="true"></span>
+            <h3 class="senal__title">{s.titulo}</h3>
+            <p class="senal__text">{s.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prev2 {
+    display: grid;
+    gap: clamp(2.25rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  @media (min-width: 980px) {
+    .prev2 { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(3rem, 5vw, 5rem); }
+    .prev2__intro { position: sticky; top: 6.5rem; }
+  }
+
+  .prev2__cta { margin-top: 1.75rem; }
+
+  .prev2__list {
+    display: grid;
+    gap: 1px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 620px) { .prev2__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .senal {
+    position: relative;
+    padding: clamp(1.25rem, 2.4vw, 1.6rem);
+    background: var(--ink-900);
+    transition: background var(--t-base) var(--ease);
+  }
+  .senal:hover { background: var(--ink-850); }
+
+  .senal__bar {
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    background: var(--red);
+    margin-bottom: 0.9rem;
+    transition: width var(--t-base) var(--ease);
+  }
+  .senal:hover .senal__bar { width: 3rem; }
+
+  .senal__title { font-size: 1rem; }
+  .senal__text {
+    margin-top: 0.55rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--steel-400);
+  }
+</style>

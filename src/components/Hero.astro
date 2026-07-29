@@ -1,0 +1,230 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/hero-acceso.jpg';
+import { business } from '../data/site';
+import { waLink } from '../lib/whatsapp';
+import Icon from './Icon.astro';
+
+const wa = waLink(
+  'Hola, los encontré en la web y quiero hacer una consulta. Se trata de (portón / cortina) y lo que necesito es: ',
+);
+
+const pilares = [
+  'Portones automáticos',
+  'Cortinas metálicas y domiciliarias',
+  'Electricidad',
+  'Herrería',
+  'Taller de electrónica',
+];
+---
+
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">Mar del Plata · Buenos Aires</p>
+
+      <h1 id="hero-titulo" class="hero__title">
+        Automatización y servicio técnico de <em>portones y cortinas</em>
+      </h1>
+
+      <p class="lead hero__lead">
+        Viviendas y comercios de Mar del Plata. Automatizamos portones y cortinas que hoy se
+        abren a mano, y damos servicio técnico a los sistemas que dejaron de responder.
+        Contanos qué pasa y mandanos fotos o un video: con eso arrancamos.
+      </p>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary" href={wa} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} />
+          Consultar por WhatsApp
+        </a>
+        <a class="btn btn--ghost" href="#necesito">
+          Ver qué necesito
+          <Icon name="flecha" size={18} />
+        </a>
+      </div>
+
+      <ul class="hero__chips">
+        <li class="chip"><Icon name="pin" size={15} /> Área de servicio: {business.city}</li>
+        <li class="chip"><Icon name="rayo" size={15} /> Electricidad y herrería</li>
+        <li class="chip"><Icon name="chequeo" size={15} /> Taller de electrónica</li>
+      </ul>
+    </div>
+
+    <figure class="hero__media">
+      <Image
+        src={hero}
+        alt="Accesos vehiculares con portones enrollables cerrados en un edificio"
+        widths={[560, 840, 1200]}
+        sizes="(min-width: 1000px) 46vw, 100vw"
+        quality={76}
+        loading="eager"
+        fetchpriority="high"
+        class="hero__img"
+      />
+      <div class="hero__rail" aria-hidden="true"><span></span></div>
+      <figcaption class="hero__caption">
+        Imagen de referencia · en la web definitiva van fotos de trabajos reales
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="hero__bar">
+    <ul class="hero__pilares wrap">
+      {pilares.map((p) => <li>{p}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(110% 85% at 10% 0%, rgb(228 20 27 / 10%) 0%, transparent 58%),
+      var(--ink-900);
+  }
+
+  /* La grilla maneja su propio margen para que, en escritorio, la imagen
+     pueda llegar hasta el borde derecho de la ventana. */
+  .hero__grid {
+    display: grid;
+    gap: clamp(2.25rem, 5vw, 3.5rem);
+    align-items: center;
+    padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) clamp(3rem, 6vw, 4.5rem);
+    max-width: var(--maxw);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 1000px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr) 44vw;
+      gap: clamp(2.5rem, 4vw, 4rem);
+      align-items: stretch;
+      min-height: min(82vh, 780px);
+      max-width: none;
+      padding-inline: max(var(--gutter), calc(50vw - var(--maxw) / 2 + var(--gutter))) 0;
+      padding-block: 0;
+    }
+    .hero__copy { align-self: center; padding-block: clamp(3rem, 6vw, 5rem); }
+  }
+
+  .hero__title {
+    font-size: var(--fs-display);
+    margin-top: 1.35rem;
+    max-width: 18ch;
+  }
+  .hero__title em { font-style: normal; color: var(--red-text); }
+
+  .hero__lead { margin-top: 1.4rem; }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.9rem;
+  }
+
+  .hero__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 1.9rem 0 0;
+    padding: 0;
+  }
+
+  /* ------------------------------------------------------------ Media */
+  .hero__media {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    background: var(--ink-850);
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 1000px) {
+    .hero__media { border: 0; border-left: 1px solid var(--line-strong); }
+  }
+
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    animation: apertura 900ms var(--ease) both;
+  }
+  @media (min-width: 1000px) { .hero__img { aspect-ratio: auto; } }
+
+  /* El riel: una guía con un cursor que la recorre, como un portón en movimiento */
+  .hero__rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: rgb(255 255 255 / 14%);
+    overflow: hidden;
+  }
+  .hero__rail span {
+    position: absolute;
+    inset-block: 0;
+    width: 28%;
+    background: var(--red);
+    animation: recorrido 5.5s var(--ease) infinite;
+  }
+
+  .hero__caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    padding: 2.75rem 1.1rem 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.07em;
+    color: var(--steel-300);
+    background: linear-gradient(transparent, rgb(7 9 11 / 88%) 65%);
+  }
+
+  @keyframes apertura {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes recorrido {
+    0%, 8% { transform: translateX(-100%); }
+    46%, 54% { transform: translateX(258%); }
+    92%, 100% { transform: translateX(-100%); }
+  }
+
+  /* ------------------------------------------------------ Banda pilares */
+  .hero__bar {
+    position: relative;
+    border-block: 1px solid var(--line);
+    background: var(--ink-850);
+  }
+  .hero__pilares {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    list-style: none;
+    margin: 0;
+    padding-block: 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--steel-400);
+  }
+  .hero__pilares li { display: flex; align-items: center; gap: 0.65rem; }
+  .hero__pilares li + li::before {
+    content: '';
+    width: 3px;
+    height: 3px;
+    background: var(--red);
+    margin-right: 0.65rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__img { animation: none; }
+    .hero__rail span { animation: none; transform: none; width: 100%; opacity: 0.5; }
+  }
+</style>

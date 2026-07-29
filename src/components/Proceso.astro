@@ -1,0 +1,93 @@
+---
+import { proceso } from '../data/site';
+import SectionHead from './SectionHead.astro';
+---
+
+<section id="proceso" class="section section--ruled" aria-labelledby="proceso-titulo">
+  <div class="wrap">
+    <SectionHead
+      numero="05"
+      eyebrow="Cómo se consulta"
+      titulo="De tu mensaje al trabajo hecho"
+      bajada="Una consulta bien armada evita visitas innecesarias y acelera la respuesta. Estos son los pasos que proponemos."
+      id="proceso-titulo"
+    />
+
+    <ol class="proc">
+      {proceso.map((p, i) => (
+        <li class="proc__step reveal" style={`--reveal-delay:${i * 70}ms`}>
+          <span class="proc__num mono">{p.paso}</span>
+          <h3 class="proc__title">{p.titulo}</h3>
+          <p class="proc__text">{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+
+    <p class="proc__nota reveal">
+      Secuencia propuesta para esta demo. La modalidad definitiva se ajusta a cómo trabaja
+      realmente Meiser Automatismo.
+    </p>
+  </div>
+</section>
+
+<style>
+  .proc {
+    display: grid;
+    gap: 0;
+    list-style: none;
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    padding: 0;
+    counter-reset: paso;
+  }
+  @media (min-width: 760px) { .proc { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  .proc__step {
+    position: relative;
+    padding: 1.5rem 0 1.5rem 2.75rem;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 760px) {
+    .proc__step {
+      padding: 2.25rem 1.25rem 0 0;
+      border-top: 1px solid var(--line-strong);
+    }
+  }
+
+  /* El nodo sobre el riel */
+  .proc__step::before {
+    content: '';
+    position: absolute;
+    top: 1.55rem;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    background: var(--red);
+  }
+  @media (min-width: 760px) {
+    .proc__step::before { top: -5px; left: 0; }
+  }
+
+  .proc__num {
+    color: var(--steel-400);
+    letter-spacing: 0.14em;
+    font-size: 0.6875rem;
+  }
+  .proc__title {
+    font-size: 1.0625rem;
+    margin-top: 0.5rem;
+  }
+  .proc__text {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--steel-400);
+  }
+
+  .proc__nota {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+    color: var(--steel-400);
+  }
+</style>

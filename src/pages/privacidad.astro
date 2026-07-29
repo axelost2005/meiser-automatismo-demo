@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { business } from '../data/site';
+
+const titulo = 'Privacidad y uso del formulario | Meiser Automatismo';
+const base = import.meta.env.BASE_URL;
+---
+
+<Base
+  title={titulo}
+  description="Cómo funciona el formulario de consulta y qué pasa con los datos que se completan en la web de Meiser Automatismo."
+>
+  <Header />
+  <main id="contenido" class="legal">
+    <div class="wrap legal__inner">
+      <p class="eyebrow">Información legal</p>
+      <h1>Privacidad y uso del formulario</h1>
+
+      <h2>Cómo funciona el formulario</h2>
+      <p>
+        El formulario de consulta de este sitio <strong>no envía información a ningún
+        servidor</strong>. Todo lo que escribís se procesa en tu propio navegador: el formulario
+        arma un texto y lo abre en WhatsApp para que lo revises y decidas si lo enviás.
+      </p>
+      <p>
+        Si no enviás el mensaje, esos datos no salen de tu dispositivo. Si lo enviás, quedan en
+        la conversación de WhatsApp entre vos y {business.name}, sujeta a las condiciones del
+        propio servicio de WhatsApp.
+      </p>
+
+      <h2>Datos que se recogen</h2>
+      <p>
+        Este sitio no usa formularios con backend, no tiene cuentas de usuario y no incorpora
+        cookies de terceros, píxeles de seguimiento ni herramientas de analítica. Tampoco se
+        almacenan los campos del formulario en tu navegador.
+      </p>
+
+      <h2>Enlaces externos</h2>
+      <p>
+        La web enlaza a WhatsApp y a la página de Facebook de {business.name}. Al usarlos salís
+        de este sitio y pasás a regirte por las políticas de privacidad de esas plataformas.
+      </p>
+
+      <h2>Datos de contacto publicados</h2>
+      <p>
+        El teléfono, el WhatsApp, el correo y el área de servicio que figuran en esta web son los
+        que {business.name} publica en su página de Facebook, accesible en
+        <a href={business.facebook} target="_blank" rel="noopener">facebook.com/portones.electricidad.cortinas</a>.
+      </p>
+
+      <h2>Sobre esta demo</h2>
+      <p>
+        Esta página es una <strong>demo conceptual no oficial</strong>, desarrollada con fines de
+        presentación comercial. No fue encargada ni aprobada por {business.name} y no constituye
+        su sitio oficial. Las fotografías de la galería son imágenes de banco de uso libre,
+        incluidas a modo de referencia, y no corresponden a trabajos de la empresa.
+      </p>
+      <p>
+        Ante cualquier pedido de baja o corrección del contenido, escribinos y lo resolvemos.
+      </p>
+
+      <p class="legal__back">
+        <a class="link-arrow" href={base}>← Volver al inicio</a>
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal { padding-block: clamp(3rem, 7vw, 6rem); }
+  .legal__inner { max-width: 68ch; }
+
+  .legal h1 {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    margin-top: 1rem;
+  }
+  .legal h2 {
+    font-size: 1.15rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .legal p {
+    margin-top: 1rem;
+    color: var(--steel-300);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+  .legal strong { color: var(--paper); }
+  .legal a { color: var(--red-text); }
+  .legal__back { margin-top: 3rem; }
+  .legal__back a { color: var(--paper); }
+</style>

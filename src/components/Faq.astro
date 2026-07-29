@@ -1,0 +1,139 @@
+---
+import { faq } from '../data/site';
+import { waLink } from '../lib/whatsapp';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+const wa = waLink('Hola, tengo una consulta que no está en las preguntas frecuentes: ');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<section id="preguntas" class="section section--alt section--ruled" aria-labelledby="preguntas-titulo">
+  <div class="wrap">
+    <SectionHead
+      numero="08"
+      eyebrow="Preguntas frecuentes"
+      titulo="Lo que suelen preguntar antes de escribir"
+      id="preguntas-titulo"
+    />
+
+    <div class="faq">
+      <div class="faq__list">
+        {faq.map((f) => (
+          <details class="qa reveal" name="faq">
+            <summary>
+              <span class="qa__q">{f.q}</span>
+              <span class="qa__ico" aria-hidden="true"><Icon name="mas" size={16} /></span>
+            </summary>
+            <div class="qa__a"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+
+      <aside class="faq__aside reveal">
+        <p class="mono muted">¿Seguís con dudas?</p>
+        <p class="faq__text">
+          Preguntá lo que sea sobre tu portón o tu cortina. Si el caso no entra en ninguna de
+          estas respuestas, contalo y lo vemos.
+        </p>
+        <a class="btn btn--primary btn--block" href={wa} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} />
+          Hacer una pregunta
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<style>
+  .faq {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+  @media (min-width: 980px) {
+    .faq { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.62fr); gap: clamp(2.5rem, 4vw, 4rem); }
+  }
+
+  .faq__list { border-top: 1px solid var(--line); }
+
+  .qa { border-bottom: 1px solid var(--line); }
+
+  .qa summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 3.75rem;
+    padding-block: 1.05rem;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--t-fast) var(--ease);
+  }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary:hover { color: var(--red-text); }
+
+  .qa__q {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    line-height: 1.35;
+  }
+
+  .qa__ico {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--red-text);
+    transition: transform var(--t-base) var(--ease), background var(--t-base) var(--ease);
+  }
+  .qa[open] .qa__ico { transform: rotate(45deg); background: rgb(228 20 27 / 12%); }
+
+  .qa__a {
+    padding-bottom: 1.35rem;
+    padding-right: 3rem;
+  }
+  .qa__a p {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--steel-400);
+    max-width: 68ch;
+  }
+  .qa[open] .qa__a { animation: abrir var(--t-base) var(--ease) both; }
+
+  @keyframes abrir {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .faq__aside {
+    padding: clamp(1.35rem, 2.6vw, 1.85rem);
+    border: 1px solid var(--line-strong);
+    background: var(--ink-900);
+  }
+  @media (min-width: 980px) { .faq__aside { position: sticky; top: 6.5rem; } }
+
+  .faq__text {
+    margin: 0.85rem 0 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--steel-300);
+  }
+</style>

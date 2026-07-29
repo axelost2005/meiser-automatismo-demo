@@ -1,0 +1,43 @@
+---
+interface Props {
+  numero: string;
+  eyebrow: string;
+  titulo: string;
+  bajada?: string;
+  id?: string;
+}
+
+const { numero, eyebrow, titulo, bajada, id } = Astro.props;
+---
+
+<div class="shead reveal">
+  <p class="shead__meta">
+    <span class="shead__num mono">{numero}</span>
+    <span class="eyebrow">{eyebrow}</span>
+  </p>
+  <h2 id={id} class="shead__title">{titulo}</h2>
+  {bajada && <p class="lead shead__lead">{bajada}</p>}
+</div>
+
+<style>
+  .shead { max-width: 72ch; }
+
+  .shead__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+  }
+  .shead__num {
+    color: var(--steel-400);
+    letter-spacing: 0.1em;
+  }
+
+  .shead__title {
+    font-size: var(--fs-h2);
+    margin-top: 1rem;
+    max-width: 20ch;
+  }
+
+  .shead__lead { margin-top: 1.25rem; }
+</style>

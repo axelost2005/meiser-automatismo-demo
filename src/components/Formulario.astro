@@ -1,0 +1,503 @@
+---
+import { business } from '../data/site';
+import { waLink, MENSAJE_GENERAL } from '../lib/whatsapp';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+const waDirecto = waLink(MENSAJE_GENERAL);
+
+const servicios = [
+  'No sé qué falla, necesito un diagnóstico',
+  'Reparación / servicio técnico',
+  'Automatización de un sistema manual',
+  'Instalación nueva',
+  'Revisión o mantenimiento',
+  'Trabajo de electricidad',
+  'Trabajo de herrería',
+];
+
+const antiguedades = ['Menos de 1 año', 'Entre 1 y 5 años', 'Entre 5 y 10 años', 'Más de 10 años', 'No sé'];
+---
+
+<section id="consulta" class="section section--alt section--ruled" aria-labelledby="consulta-titulo">
+  <div class="wrap">
+    <SectionHead
+      numero="06"
+      eyebrow="Armá tu consulta"
+      titulo="Contanos el caso en dos minutos"
+      bajada="Completá lo que sepas —lo que no, dejalo en blanco— y el formulario te arma el mensaje. Después se abre WhatsApp con todo escrito para que lo revises antes de enviarlo."
+      id="consulta-titulo"
+    />
+
+    <div class="fm">
+      <form class="fm__form reveal" data-form novalidate>
+        <div class="fm__grid">
+          <div class="field">
+            <label for="f-nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required
+              aria-describedby="e-nombre" placeholder="Cómo te llamás" />
+            <p class="err" id="e-nombre" data-error-for="nombre"></p>
+          </div>
+
+          <div class="field">
+            <label for="f-localidad">Localidad o barrio</label>
+            <input id="f-localidad" name="localidad" type="text" autocomplete="address-level2"
+              placeholder="Ej.: Mar del Plata, centro" />
+          </div>
+
+          <div class="field">
+            <label for="f-telefono">Teléfono</label>
+            <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel"
+              placeholder="Por si prefieren llamarte" />
+          </div>
+
+          <div class="field">
+            <label for="f-servicio">¿Qué necesitás?</label>
+            <select id="f-servicio" name="servicio">
+              {servicios.map((s) => <option value={s}>{s}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="fset">
+          <legend>¿Sobre qué sistema? <span class="req" aria-hidden="true">*</span></legend>
+          <div class="opts" role="group" aria-describedby="e-sistema">
+            {['Portón', 'Cortina metálica', 'Cortina domiciliaria', 'Otro'].map((v, i) => (
+              <label class="opt">
+                <input type="radio" name="sistema" value={v} required={i === 0} />
+                <span>{v}</span>
+              </label>
+            ))}
+          </div>
+          <p class="err" id="e-sistema" data-error-for="sistema"></p>
+        </fieldset>
+
+        <div class="fm__grid">
+          <div class="field">
+            <label for="f-marca">Marca del motor <span class="opt-tag">si la conocés</span></label>
+            <input id="f-marca" name="marca" type="text" placeholder="Figura en la etiqueta del equipo" />
+          </div>
+
+          <div class="field">
+            <label for="f-antiguedad">Antigüedad aproximada</label>
+            <select id="f-antiguedad" name="antiguedad">
+              <option value="">Sin especificar</option>
+              {antiguedades.map((a) => <option value={a}>{a}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="fm__grid">
+          <fieldset class="fset">
+            <legend>¿Se puede mover a mano?</legend>
+            <div class="opts">
+              {['Sí', 'No', 'No sé'].map((v) => (
+                <label class="opt">
+                  <input type="radio" name="manual" value={v} />
+                  <span>{v}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="fset">
+            <legend>¿Le llega electricidad al equipo?</legend>
+            <div class="opts">
+              {['Sí', 'No', 'No sé'].map((v) => (
+                <label class="opt">
+                  <input type="radio" name="corriente" value={v} />
+                  <span>{v}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="field">
+          <label for="f-detalle">Contanos qué pasa <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="f-detalle" name="detalle" rows="4" required aria-describedby="h-detalle e-detalle"
+            placeholder="Ej.: el portón abre pero al cerrar se frena a la mitad y vuelve solo."></textarea>
+          <p class="hint" id="h-detalle">Con tus palabras alcanza. Después podés sumar fotos o un video en el chat.</p>
+          <p class="err" id="e-detalle" data-error-for="detalle"></p>
+        </div>
+
+        <fieldset class="fset">
+          <legend>¿Cómo preferís que te respondan?</legend>
+          <div class="opts">
+            {['WhatsApp', 'Llamada telefónica'].map((v, i) => (
+              <label class="opt">
+                <input type="radio" name="contacto" value={v} checked={i === 0} />
+                <span>{v}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="fm__actions">
+          <button type="submit" class="btn btn--primary">
+            <Icon name="whatsapp" size={18} />
+            Abrir WhatsApp con mi consulta
+          </button>
+          <button type="button" class="btn btn--ghost" data-copy>
+            Copiar el mensaje
+          </button>
+        </div>
+
+        <p class="fm__aviso" role="note">
+          <Icon name="alerta" size={16} />
+          <span>
+            Este formulario no envía nada a ningún servidor: solo arma el texto y abre WhatsApp
+            en tu dispositivo. Los datos que escribís no se guardan.
+          </span>
+        </p>
+
+        <p class="sr-only" role="status" aria-live="polite" data-status></p>
+
+        <noscript>
+          <p class="fm__noscript">
+            El formulario necesita JavaScript para armar el mensaje. Podés escribir directo al
+            WhatsApp <a href={waDirecto} target="_blank" rel="noopener">{business.whatsappDisplay}</a>
+            o llamar al <a href={business.phoneHref}>{business.phoneDisplay}</a>.
+          </p>
+        </noscript>
+      </form>
+
+      <aside class="fm__preview reveal" aria-label="Vista previa del mensaje">
+        <div class="prev">
+          <p class="prev__head">
+            <span class="mono">Vista previa del mensaje</span>
+            <span class="prev__dot" aria-hidden="true"></span>
+          </p>
+          <div class="prev__bubble">
+            <pre data-preview>Hola, les escribo desde la web.</pre>
+          </div>
+          <p class="prev__foot">
+            Se abre en WhatsApp al número <strong>{business.whatsappDisplay}</strong>.
+            Vas a poder revisarlo y editarlo antes de enviar.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fm {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+  @media (min-width: 1000px) {
+    .fm { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
+  }
+
+  .fm__form {
+    display: grid;
+    gap: clamp(1.25rem, 2.5vw, 1.75rem);
+    padding: clamp(1.35rem, 3vw, 2.25rem);
+    border: 1px solid var(--line-strong);
+    background: var(--ink-900);
+  }
+
+  .fm__grid { display: grid; gap: clamp(1.25rem, 2.5vw, 1.75rem); }
+  @media (min-width: 620px) { .fm__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* --- Campos --- */
+  .field { display: grid; gap: 0.45rem; min-inline-size: 0; }
+
+  .field label,
+  .fset legend {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--steel-100);
+  }
+  .req { color: var(--red-text); }
+  .opt-tag {
+    font-weight: 500;
+    color: var(--steel-400);
+    font-size: 0.75rem;
+  }
+
+  input[type='text'],
+  input[type='tel'],
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.85rem;
+    background: var(--ink-850);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    /* 16px evita el zoom automático de iOS al enfocar */
+    font-size: 1rem;
+    color: var(--paper);
+    transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  }
+  textarea { min-height: 7rem; resize: vertical; line-height: 1.55; }
+
+  input::placeholder,
+  textarea::placeholder { color: #6d7885; }
+
+  input:hover, select:hover, textarea:hover { border-color: var(--steel-400); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red-text); background: var(--ink-800); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--red-text); outline-offset: 2px; }
+
+  select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--steel-400) 50%),
+      linear-gradient(135deg, var(--steel-400) 50%, transparent 50%);
+    background-position: right 1.15rem center, right 0.85rem center;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 2.5rem;
+  }
+
+  [aria-invalid='true'] { border-color: var(--red-text) !important; }
+
+  .hint { font-size: 0.75rem; color: var(--steel-400); margin: 0; }
+  .err {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--red-text);
+    display: none;
+  }
+  .err:not(:empty) { display: flex; align-items: center; gap: 0.35rem; }
+  .err:not(:empty)::before { content: '!'; display: grid; place-items: center; width: 14px; height: 14px; border: 1px solid currentcolor; border-radius: 50%; font-size: 0.625rem; }
+
+  /* --- Grupos de opciones --- */
+  .fset { border: 0; margin: 0; padding: 0; min-inline-size: 0; display: grid; gap: 0.6rem; }
+  .opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .opt { position: relative; }
+  .opt input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+  }
+  .opt span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--ink-850);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--steel-300);
+    transition: all var(--t-fast) var(--ease);
+  }
+  .opt:hover span { border-color: var(--steel-400); color: var(--paper); }
+  .opt input:checked + span {
+    background: var(--red-cta);
+    border-color: var(--red-cta);
+    color: #fff;
+  }
+  .opt input:focus-visible + span { outline: 2px solid var(--red-text); outline-offset: 2px; }
+
+  /* --- Acciones --- */
+  .fm__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding-top: 0.25rem;
+  }
+  .fm__actions .btn { flex: 1 1 auto; }
+
+  .fm__aviso {
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: 0.6rem;
+    align-items: start;
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--steel-400);
+  }
+  .fm__aviso svg { color: var(--steel-400); margin-top: 0.15rem; }
+
+  .fm__noscript {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--red);
+    font-size: 0.8125rem;
+    color: var(--steel-100);
+  }
+
+  /* --- Vista previa --- */
+  .fm__preview { position: relative; }
+  @media (min-width: 1000px) {
+    .fm__preview { position: sticky; top: 6rem; }
+  }
+
+  .prev {
+    border: 1px solid var(--line-strong);
+    background: var(--ink-900);
+    padding: clamp(1.15rem, 2.4vw, 1.5rem);
+  }
+  .prev__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 0.9rem;
+    color: var(--steel-400);
+  }
+  .prev__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--wa);
+    box-shadow: 0 0 0 4px rgb(37 211 102 / 15%);
+  }
+
+  .prev__bubble {
+    padding: 0.95rem 1.05rem;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--wa);
+    background: var(--ink-850);
+    max-height: 22rem;
+    overflow: auto;
+  }
+  .prev__bubble pre {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--steel-100);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .prev__foot {
+    margin: 0.9rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--steel-400);
+  }
+  .prev__foot strong { color: var(--steel-100); }
+</style>
+
+<script>
+  import { business } from '../data/site';
+
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  const preview = document.querySelector<HTMLPreElement>('[data-preview]');
+  const status = document.querySelector<HTMLElement>('[data-status]');
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy]');
+
+  if (form && preview) {
+    const val = (name: string) => {
+      const el = form.elements.namedItem(name);
+      if (!el) return '';
+      if (el instanceof RadioNodeList) return el.value.trim();
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement)
+        return el.value.trim();
+      return '';
+    };
+
+    /** Arma el texto del mensaje omitiendo todo lo que quedó vacío. */
+    const buildMessage = () => {
+      const linea = (etiqueta: string, valor: string) => (valor ? `${etiqueta}: ${valor}\n` : '');
+      let msg = 'Hola, les escribo desde la web para hacer una consulta.\n\n';
+      msg += linea('Nombre', val('nombre'));
+      msg += linea('Localidad', val('localidad'));
+      msg += linea('Teléfono', val('telefono'));
+      msg += linea('Sistema', val('sistema'));
+      msg += linea('Necesito', val('servicio'));
+      msg += linea('Marca del motor', val('marca'));
+      msg += linea('Antigüedad', val('antiguedad'));
+      msg += linea('Se mueve a mano', val('manual'));
+      msg += linea('Le llega electricidad', val('corriente'));
+      msg += linea('Prefiero que me contacten por', val('contacto'));
+      const detalle = val('detalle');
+      if (detalle) msg += `\nQué pasa:\n${detalle}\n`;
+      return msg.trim();
+    };
+
+    const render = () => { preview.textContent = buildMessage(); };
+    render();
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+
+    /* ---------------- Validación ---------------- */
+    const MENSAJES: Record<string, string> = {
+      nombre: 'Decinos tu nombre así saben con quién hablan.',
+      sistema: 'Elegí si es un portón o una cortina.',
+      detalle: 'Contanos brevemente qué le pasa al sistema.',
+    };
+
+    const setError = (name: string, msg: string) => {
+      const holder = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      if (holder) holder.textContent = msg;
+      const el = form.elements.namedItem(name);
+      if (el instanceof HTMLElement) el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (el instanceof RadioNodeList)
+        Array.from(el).forEach((r) => (r as HTMLElement).setAttribute('aria-invalid', msg ? 'true' : 'false'));
+    };
+
+    const validateField = (name: string) => {
+      const ok = val(name).length > 0 && (name !== 'detalle' || val(name).length >= 8);
+      const msg = ok
+        ? ''
+        : name === 'detalle' && val(name).length > 0
+          ? 'Contanos un poco más: con dos o tres palabras no alcanza.'
+          : MENSAJES[name];
+      setError(name, msg);
+      return ok;
+    };
+
+    // Validación al salir del campo, nunca mientras se escribe
+    ['nombre', 'detalle'].forEach((name) => {
+      const el = form.elements.namedItem(name);
+      if (el instanceof HTMLElement) el.addEventListener('blur', () => validateField(name));
+    });
+    const sistemaEl = form.elements.namedItem('sistema');
+    if (sistemaEl instanceof RadioNodeList)
+      Array.from(sistemaEl).forEach((r) => r.addEventListener('change', () => validateField('sistema')));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const campos = ['nombre', 'sistema', 'detalle'];
+      const invalidos = campos.filter((c) => !validateField(c));
+
+      if (invalidos.length) {
+        if (status) status.textContent = `Faltan datos en ${invalidos.length} campo(s).`;
+        const primero = form.elements.namedItem(invalidos[0]);
+        const target =
+          primero instanceof RadioNodeList ? (primero[0] as HTMLElement) : (primero as HTMLElement);
+        target?.focus();
+        target?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+
+      if (status) status.textContent = 'Abriendo WhatsApp con tu consulta.';
+      window.open(
+        `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(buildMessage())}`,
+        '_blank',
+        'noopener',
+      );
+    });
+
+    /* ---------------- Copiar ---------------- */
+    copyBtn?.addEventListener('click', async () => {
+      const original = copyBtn.textContent;
+      try {
+        await navigator.clipboard.writeText(buildMessage());
+        copyBtn.textContent = 'Mensaje copiado';
+      } catch {
+        copyBtn.textContent = 'No se pudo copiar';
+      }
+      if (status) status.textContent = copyBtn.textContent ?? '';
+      setTimeout(() => { copyBtn.textContent = original; }, 2200);
+    });
+  }
+</script>

@@ -1,0 +1,190 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/meiser-logo.png';
+import { business, nav, servicios } from '../data/site';
+import { waLink } from '../lib/whatsapp';
+import Icon from './Icon.astro';
+
+const wa = waLink('Hola, quiero hacer una consulta sobre ');
+const anio = new Date().getFullYear();
+const base = import.meta.env.BASE_URL;
+const privacidad = `${base.replace(/\/$/, '')}/privacidad`;
+---
+
+<footer class="ft">
+  <div class="ft__top wrap">
+    <div class="ft__brand">
+      <div class="ft__lockup">
+        <Image src={logo} alt="" width={44} height={44} loading="lazy" />
+        <div>
+          <p class="ft__name">Meiser Automatismo</p>
+          <p class="ft__tag">Portones · Cortinas · Electricidad · Herrería</p>
+        </div>
+      </div>
+      <p class="ft__desc">
+        Automatización y servicio técnico de portones automáticos, cortinas metálicas y
+        domiciliarias en {business.city}, {business.region}.
+      </p>
+      <a class="ft__fb" href={business.facebook} target="_blank" rel="noopener">
+        <Icon name="facebook" size={18} />
+        Seguir en Facebook
+      </a>
+    </div>
+
+    <nav class="ft__col" aria-label="Secciones del sitio">
+      <h2 class="ft__h">Secciones</h2>
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="ft__col">
+      <h2 class="ft__h">Servicios</h2>
+      <ul>
+        {servicios.map((s) => <li><a href={`#servicio-${s.id}`}>{s.titulo}</a></li>)}
+        <li><a href="#diagnostico">Diagnóstico técnico</a></li>
+        <li><a href="#prevencion">Revisión preventiva</a></li>
+      </ul>
+    </div>
+
+    <div class="ft__col">
+      <h2 class="ft__h">Contacto</h2>
+      <ul>
+        <li><a href={wa} target="_blank" rel="noopener">WhatsApp {business.whatsappDisplay}</a></li>
+        <li><a href={business.phoneHref}>{business.phoneDisplay}</a></li>
+        <li><a href={`mailto:${business.email}`}>{business.email}</a></li>
+        <li class="ft__plain">{business.serviceArea}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ft__legal">
+    <div class="wrap ft__legalinner">
+      <p class="ft__demo">
+        <span class="ft__dot" aria-hidden="true"></span>
+        Demo conceptual no oficial, desarrollada con fines de presentación. No pertenece a
+        Meiser Automatismo ni fue encargada por la empresa. Los datos de contacto son los
+        publicados en su página de Facebook.
+      </p>
+      <ul class="ft__meta">
+        <li>© {anio} Meiser Automatismo</li>
+        <li><a href={privacidad}>Privacidad y uso del formulario</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ft {
+    border-top: 1px solid var(--line-strong);
+    background: var(--ink-950);
+  }
+
+  .ft__top {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+  @media (min-width: 720px) { .ft__top { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) {
+    .ft__top { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 3rem; }
+  }
+
+  .ft__lockup { display: flex; align-items: center; gap: 0.85rem; }
+  .ft__name { margin: 0; font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; }
+  .ft__tag {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--steel-400);
+  }
+
+  .ft__desc {
+    margin: 1.35rem 0 0;
+    max-width: 42ch;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--steel-400);
+  }
+
+  .ft__fb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.35rem;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--steel-300);
+    text-decoration: none;
+    transition: color var(--t-fast) var(--ease);
+  }
+  .ft__fb:hover { color: var(--paper); }
+
+  .ft__h {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--steel-400);
+    margin-bottom: 1rem;
+  }
+  .ft__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+  .ft__col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0.35rem;
+    font-size: 0.875rem;
+    color: var(--steel-300);
+    text-decoration: none;
+    transition: color var(--t-fast) var(--ease);
+  }
+  .ft__col a:hover { color: var(--red-text); }
+  .ft__plain { padding-block: 0.75rem; font-size: 0.875rem; color: var(--steel-400); }
+
+  /* --- Franja legal --- */
+  .ft__legal { border-top: 1px solid var(--line); }
+  .ft__legalinner {
+    display: grid;
+    gap: 1rem;
+    padding-block: 1.5rem 1.75rem;
+  }
+  @media (min-width: 900px) {
+    .ft__legalinner { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2.5rem; }
+  }
+
+  .ft__demo {
+    display: grid;
+    grid-template-columns: 8px 1fr;
+    gap: 0.7rem;
+    align-items: start;
+    margin: 0;
+    max-width: 78ch;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--steel-400);
+  }
+  .ft__dot {
+    width: 6px;
+    height: 6px;
+    margin-top: 0.45rem;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  .ft__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.75rem;
+    color: var(--steel-400);
+  }
+  .ft__meta a { color: var(--steel-300); }
+</style>

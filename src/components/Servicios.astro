@@ -1,0 +1,166 @@
+---
+import { Image, type LocalImageProps } from 'astro:assets';
+import { servicios } from '../data/site';
+import { waLink } from '../lib/whatsapp';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+// Astro necesita los imports estáticos para optimizar; los mapeamos por clave.
+const imagenes = import.meta.glob<{ default: LocalImageProps['src'] }>(
+  '../assets/trabajos/*.jpg',
+  { eager: true },
+);
+const img = (ruta: string) => imagenes[`../assets/${ruta}`].default;
+---
+
+<section id="servicios" class="section section--alt section--ruled" aria-labelledby="servicios-titulo">
+  <div class="wrap">
+    <SectionHead
+      numero="02"
+      eyebrow="Servicios"
+      titulo="Qué hacemos, en concreto"
+      bajada="Tres frentes de trabajo que se apoyan entre sí. Un mismo equipo resuelve la parte mecánica, la eléctrica y la electrónica del sistema."
+      id="servicios-titulo"
+    />
+
+    <div class="svcs">
+      {servicios.map((s) => (
+        <article class="svc reveal" id={`servicio-${s.id}`}>
+          <div class="svc__media">
+            <Image
+              src={img(s.imagen)}
+              alt={s.imagenAlt}
+              widths={[420, 640, 900]}
+              sizes="(min-width: 1000px) 34vw, 92vw"
+              quality={72}
+              loading="lazy"
+              class="svc__img"
+            />
+            <span class="svc__num mono">{s.numero}</span>
+          </div>
+
+          <div class="svc__body">
+            <h3 class="svc__title">{s.titulo}</h3>
+            <p class="svc__bajada">{s.bajada}</p>
+
+            <dl class="svc__meta">
+              <div>
+                <dt>Resuelve</dt>
+                <dd>{s.problema}</dd>
+              </div>
+              <div>
+                <dt>Para quién</dt>
+                <dd>{s.cliente}</dd>
+              </div>
+            </dl>
+
+            <ul class="svc__items">
+              {s.items.map((i) => (
+                <li><Icon name="chequeo" size={16} /><span>{i}</span></li>
+              ))}
+            </ul>
+
+            <a class="link-arrow svc__cta" href={waLink(s.mensaje)} target="_blank" rel="noopener">
+              {s.cta}
+              <Icon name="flecha" size={17} />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .svcs {
+    display: grid;
+    gap: clamp(2rem, 3.5vw, 2.5rem);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  @media (min-width: 1000px) {
+    .svcs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .svc {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    background: var(--ink-900);
+  }
+
+  .svc__media { position: relative; overflow: hidden; }
+  .svc__img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 700ms var(--ease);
+  }
+  .svc:hover .svc__img { transform: scale(1.035); }
+
+  .svc__num {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 0.5rem 0.8rem;
+    background: var(--red-cta);
+    color: #fff;
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+  }
+
+  .svc__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: clamp(1.4rem, 2.4vw, 1.9rem);
+  }
+
+  .svc__title { font-size: var(--fs-h3); }
+  .svc__bajada {
+    margin-top: 0.7rem;
+    font-size: var(--fs-sm);
+    color: var(--steel-300);
+  }
+
+  .svc__meta {
+    margin: 1.35rem 0 0;
+    display: grid;
+    gap: 0.85rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line);
+  }
+  .svc__meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red-text);
+  }
+  .svc__meta dd {
+    margin: 0.3rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--steel-300);
+  }
+
+  .svc__items {
+    list-style: none;
+    margin: 1.35rem 0 0;
+    padding: 1.35rem 0 0;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 0.6rem;
+  }
+  .svc__items li {
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: 0.65rem;
+    align-items: start;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--steel-300);
+  }
+  .svc__items svg { color: var(--red-text); margin-top: 0.25rem; }
+
+  .svc__cta { margin-top: auto; padding-top: 1.5rem; }
+</style>

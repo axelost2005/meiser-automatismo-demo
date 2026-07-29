@@ -1,0 +1,363 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/meiser-logo.png';
+import { nav, business } from '../data/site';
+import { waLink, MENSAJE_GENERAL } from '../lib/whatsapp';
+import Icon from './Icon.astro';
+
+const wa = waLink(MENSAJE_GENERAL);
+const base = import.meta.env.BASE_URL;
+---
+
+<header class="hdr" data-header>
+  <div class="hdr__inner wrap">
+    <a class="brand" href={base} aria-label={`${business.name} — inicio`}>
+      <Image src={logo} alt="" width={40} height={40} class="brand__mark" loading="eager" />
+      <span class="brand__type">
+        <span class="brand__name">Meiser</span>
+        <span class="brand__sub">Automatismo</span>
+      </span>
+    </a>
+
+    <nav class="hdr__nav" aria-label="Navegación principal">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hdr__actions">
+      <a class="btn btn--primary hdr__cta" href={wa} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={18} />
+        Consultar por WhatsApp
+      </a>
+      <button
+        type="button"
+        class="hdr__burger"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="menu-movil"
+      >
+        <span class="sr-only">Abrir menú</span>
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+
+  <div class="hdr__rule"></div>
+</header>
+
+<!-- Panel móvil -->
+<div class="mmenu" id="menu-movil" data-menu hidden>
+  <div class="mmenu__head wrap">
+    <span class="mono muted">Menú</span>
+    <button type="button" class="mmenu__close" data-menu-close>
+      <span class="sr-only">Cerrar menú</span>
+      <Icon name="cerrar" size={22} />
+    </button>
+  </div>
+  <nav class="mmenu__nav wrap" aria-label="Navegación móvil">
+    <ul>
+      {nav.map((n, i) => (
+        <li style={`--i:${i}`}>
+          <a href={n.href} data-menu-link>
+            <span>{n.label}</span>
+            <Icon name="flecha" size={18} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="mmenu__foot wrap">
+    <a class="btn btn--primary btn--block" href={wa} target="_blank" rel="noopener" data-menu-link>
+      <Icon name="whatsapp" size={18} />
+      Consultar por WhatsApp
+    </a>
+    <a class="btn btn--ghost btn--block" href={business.phoneHref} data-menu-link>
+      <Icon name="telefono" size={18} />
+      {business.phoneDisplay}
+    </a>
+  </div>
+</div>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--ink-950) 72%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    transition: background var(--t-base) var(--ease);
+  }
+  .hdr[data-scrolled] { background: color-mix(in srgb, var(--ink-950) 94%, transparent); }
+
+  .hdr__inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4.5rem;
+  }
+
+  .hdr__rule {
+    height: 1px;
+    background: var(--line);
+    opacity: 0;
+    transition: opacity var(--t-base) var(--ease);
+  }
+  .hdr[data-scrolled] .hdr__rule { opacity: 1; }
+
+  /* Marca */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    margin-right: auto;
+    padding-block: 0.5rem;
+  }
+  .brand__mark { width: 40px; height: 40px; }
+  .brand__type { display: grid; line-height: 1; }
+  .brand__name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .brand__sub {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--steel-400);
+    margin-top: 0.22rem;
+  }
+
+  /* Navegación de escritorio */
+  .hdr__nav { display: none; }
+  .hdr__nav ul {
+    display: flex;
+    gap: clamp(0.5rem, 1.4vw, 1.35rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .hdr__nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.15rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--steel-300);
+    text-decoration: none;
+    transition: color var(--t-fast) var(--ease);
+  }
+  .hdr__nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0.15rem;
+    width: 100%;
+    height: 1px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-base) var(--ease);
+  }
+  .hdr__nav a:hover { color: var(--paper); }
+  .hdr__nav a:hover::after { transform: scaleX(1); }
+  .hdr__nav a[aria-current='true'] { color: var(--paper); }
+  .hdr__nav a[aria-current='true']::after { transform: scaleX(1); }
+
+  .hdr__actions { display: flex; align-items: center; gap: 0.6rem; }
+  .hdr__cta { display: none; }
+
+  .hdr__burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  }
+  .hdr__burger:hover { background: rgb(255 255 255 / 6%); border-color: var(--steel-400); }
+
+  @media (min-width: 1080px) {
+    .hdr__nav { display: block; margin-right: 1.5rem; }
+    .hdr__cta { display: inline-flex; }
+    .hdr__burger { display: none; }
+  }
+
+  /* ------------------------------------------------------ Menú móvil */
+  .mmenu {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    background: var(--ink-950);
+    overflow-y: auto;
+    opacity: 0;
+    transition: opacity var(--t-base) var(--ease);
+  }
+  .mmenu[hidden] { display: none; }
+  .mmenu.is-open { opacity: 1; }
+
+  .mmenu__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .mmenu__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+
+  .mmenu__nav { flex: 1; padding-block: 1rem; }
+  .mmenu__nav ul { list-style: none; margin: 0; padding: 0; }
+  .mmenu__nav li {
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .mmenu.is-open .mmenu__nav li {
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease);
+    transition-delay: calc(var(--i) * 35ms + 60ms);
+  }
+  .mmenu__nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding-block: 0.9rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .mmenu__nav a svg { color: var(--steel-400); }
+
+  .mmenu__foot {
+    display: grid;
+    gap: 0.6rem;
+    padding-block: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mmenu, .mmenu__nav li { transition: none; opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+
+  /* --- Estado del header al hacer scroll --- */
+  if (header) {
+    const onScroll = () => {
+      if (window.scrollY > 8) header.setAttribute('data-scrolled', '');
+      else header.removeAttribute('data-scrolled');
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* --- Menú móvil --- */
+  if (menu && toggle) {
+    let lastFocused: HTMLElement | null = null;
+
+    const focusables = () =>
+      Array.from(
+        menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+      ).filter((el) => el.offsetParent !== null);
+
+    const open = () => {
+      lastFocused = document.activeElement as HTMLElement;
+      menu.hidden = false;
+      // fuerza el reflow para que la transición de opacidad se dispare
+      void menu.offsetHeight;
+      menu.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      focusables()[0]?.focus();
+    };
+
+    const close = () => {
+      menu.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      const finish = () => { menu.hidden = true; };
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) finish();
+      else setTimeout(finish, 260);
+      lastFocused?.focus();
+    };
+
+    toggle.addEventListener('click', () => (menu.hidden ? open() : close()));
+    closeBtn?.addEventListener('click', close);
+    menu.querySelectorAll('[data-menu-link]').forEach((el) =>
+      el.addEventListener('click', close),
+    );
+
+    document.addEventListener('keydown', (e) => {
+      if (menu.hidden) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key !== 'Tab') return;
+      // Retención del foco dentro del panel
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    // Al pasar a escritorio el panel deja de tener sentido
+    window.matchMedia('(min-width: 1080px)').addEventListener('change', (e) => {
+      if (e.matches && !menu.hidden) close();
+    });
+  }
+
+  /* --- Sección activa en la navegación --- */
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('.hdr__nav a[href^="#"]'),
+  );
+  const sections = links
+    .map((l) => document.querySelector<HTMLElement>(l.getAttribute('href')!))
+    .filter((s): s is HTMLElement => Boolean(s));
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((l) => l.removeAttribute('aria-current'));
+          const active = links.find((l) => l.getAttribute('href') === `#${entry.target.id}`);
+          active?.setAttribute('aria-current', 'true');
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((s) => spy.observe(s));
+  }
+</script>

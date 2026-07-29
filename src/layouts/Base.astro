@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import archivoFont from '../fonts/archivo-latin-var.woff2?url';
+import { business, seo } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = seo.title, description = seo.description } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const ogImage = new URL(`${base}/${seo.ogImage}`, Astro.site).href;
+
+/**
+ * Schema.org — solo con datos declarados públicamente por la empresa.
+ * Sin horarios, sin valoraciones, sin precios: nada de eso está verificado.
+ */
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${canonical}#negocio`,
+  name: business.name,
+  description: business.fbDescription,
+  url: canonical,
+  image: ogImage,
+  telephone: '+54 223 688-6748',
+  email: business.email,
+  areaServed: {
+    '@type': 'City',
+    name: business.city,
+    containedInPlace: { '@type': 'State', name: business.region },
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: business.city,
+    addressRegion: business.region,
+    addressCountry: business.country,
+  },
+  sameAs: [business.facebook],
+  knowsAbout: [
+    'Automatización de portones',
+    'Servicio técnico de portones automáticos',
+    'Cortinas metálicas',
+    'Cortinas domiciliarias',
+    'Automatización de cortinas',
+    'Electricidad',
+    'Herrería',
+    'Taller de electrónica',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es-AR" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <meta name="theme-color" content="#0b0e11" />
+
+    <link rel="preload" as="font" type="font/woff2" href={archivoFont} crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:locale" content={seo.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Meiser Automatismo — portones y cortinas en Mar del Plata" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content={business.name} />
+
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+    <slot />
+  </body>
+</html>

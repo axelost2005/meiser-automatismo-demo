@@ -1,0 +1,115 @@
+---
+import { necesidades } from '../data/site';
+import { waLink } from '../lib/whatsapp';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+---
+
+<section id="necesito" class="section section--ruled" aria-labelledby="necesito-titulo">
+  <div class="wrap">
+    <SectionHead
+      numero="01"
+      eyebrow="Empezá por acá"
+      titulo="¿Qué te está pasando?"
+      bajada="Elegí el caso que más se parezca al tuyo. Cada opción abre WhatsApp con el mensaje ya empezado, así no tenés que explicar todo desde cero."
+      id="necesito-titulo"
+    />
+
+    <ul class="necs">
+      {necesidades.map((n, i) => (
+        <li class="nec reveal" style={`--reveal-delay:${i * 60}ms`}>
+          <a class="nec__link" href={waLink(n.mensaje)} target="_blank" rel="noopener">
+            <span class="nec__icon"><Icon name={n.icono} size={22} /></span>
+            <span class="nec__body">
+              <span class="nec__title">{n.titulo}</span>
+              <span class="nec__detail">{n.detalle}</span>
+              <span class="nec__cta">
+                {n.cta}
+                <Icon name="flecha" size={16} />
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="necs__foot reveal">
+      ¿Tu caso no está en la lista?
+      <a href="#consulta">Contalo en el formulario</a> y armamos la consulta juntos.
+    </p>
+  </div>
+</section>
+
+<style>
+  .necs {
+    display: grid;
+    gap: 1px;
+    list-style: none;
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    padding: 0;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 640px) { .necs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .necs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .nec { background: var(--ink-900); }
+
+  .nec__link {
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+    padding: clamp(1.35rem, 2.4vw, 1.85rem);
+    text-decoration: none;
+    background: linear-gradient(var(--red-wash), var(--red-wash)) no-repeat;
+    background-size: 100% 0;
+    background-position: bottom;
+    transition: background-size var(--t-base) var(--ease);
+  }
+  .nec__link:hover { background-size: 100% 100%; }
+
+  .nec__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    color: var(--red-text);
+    transition: border-color var(--t-base) var(--ease), background var(--t-base) var(--ease);
+  }
+  .nec__link:hover .nec__icon { border-color: var(--red); background: rgb(228 20 27 / 12%); }
+
+  .nec__body { display: grid; align-content: start; gap: 0.5rem; }
+
+  .nec__title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+  .nec__detail {
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--steel-400);
+  }
+  .nec__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--red-text);
+  }
+  .nec__cta svg { transition: transform var(--t-base) var(--ease); }
+  .nec__link:hover .nec__cta svg { transform: translateX(4px); }
+
+  .necs__foot {
+    margin-top: 1.75rem;
+    font-size: var(--fs-sm);
+    color: var(--steel-400);
+  }
+  .necs__foot a { color: var(--paper); font-weight: 600; }
+</style>

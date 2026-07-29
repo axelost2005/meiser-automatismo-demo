@@ -1,0 +1,129 @@
+---
+import { business } from '../data/site';
+import { waLink } from '../lib/whatsapp';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+const wa = waLink('Hola, quiero hacer una consulta sobre ');
+---
+
+<section id="contacto" class="section section--ruled" aria-labelledby="contacto-titulo">
+  <div class="wrap">
+    <SectionHead
+      numero="09"
+      eyebrow="Contacto"
+      titulo="Escribinos y contanos el caso"
+      bajada="La vía más rápida es WhatsApp, porque ahí podés mandar fotos y video del sistema. Si preferís hablar, también está el teléfono."
+      id="contacto-titulo"
+    />
+
+    <div class="ct">
+      <a class="ct__card ct__card--main reveal" href={wa} target="_blank" rel="noopener">
+        <span class="ct__ico ct__ico--wa"><Icon name="whatsapp" size={24} /></span>
+        <span class="ct__label mono">WhatsApp · recomendado</span>
+        <span class="ct__value">{business.whatsappDisplay}</span>
+        <span class="ct__hint">Mandá fotos o un video corto del sistema</span>
+        <span class="ct__go"><Icon name="flecha" size={18} /></span>
+      </a>
+
+      <a class="ct__card reveal" href={business.phoneHref} style="--reveal-delay:60ms">
+        <span class="ct__ico"><Icon name="telefono" size={22} /></span>
+        <span class="ct__label mono">Teléfono</span>
+        <span class="ct__value">{business.phoneDisplay}</span>
+        <span class="ct__go"><Icon name="flecha" size={18} /></span>
+      </a>
+
+      <a class="ct__card reveal" href={`mailto:${business.email}`} style="--reveal-delay:120ms">
+        <span class="ct__ico"><Icon name="mail" size={22} /></span>
+        <span class="ct__label mono">Correo</span>
+        <span class="ct__value ct__value--sm">{business.email}</span>
+        <span class="ct__go"><Icon name="flecha" size={18} /></span>
+      </a>
+
+      <a class="ct__card reveal" href={business.facebook} target="_blank" rel="noopener" style="--reveal-delay:180ms">
+        <span class="ct__ico"><Icon name="facebook" size={22} /></span>
+        <span class="ct__label mono">Facebook</span>
+        <span class="ct__value ct__value--sm">Meiser Automatismo</span>
+        <span class="ct__go"><Icon name="flecha" size={18} /></span>
+      </a>
+
+      <div class="ct__card ct__card--info reveal" style="--reveal-delay:240ms">
+        <span class="ct__ico"><Icon name="pin" size={22} /></span>
+        <span class="ct__label mono">Área de servicio</span>
+        <span class="ct__value ct__value--sm">{business.serviceArea}</span>
+        <span class="ct__hint">
+          Si estás en una localidad cercana, consultá antes para confirmar la cobertura.
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ct {
+    display: grid;
+    gap: 1px;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 720px) { .ct { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .ct { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .ct__card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    padding: clamp(1.35rem, 2.6vw, 1.9rem);
+    background: var(--ink-900);
+    text-decoration: none;
+    transition: background var(--t-base) var(--ease);
+  }
+  a.ct__card:hover { background: var(--ink-850); }
+
+  @media (min-width: 1040px) {
+    .ct__card--main { grid-row: span 2; align-content: center; }
+  }
+
+  .ct__ico {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    color: var(--steel-300);
+    transition: border-color var(--t-base) var(--ease), color var(--t-base) var(--ease);
+  }
+  a.ct__card:hover .ct__ico { border-color: var(--steel-400); color: var(--paper); }
+  .ct__ico--wa { color: var(--wa); border-color: rgb(37 211 102 / 40%); background: rgb(37 211 102 / 8%); }
+  a.ct__card:hover .ct__ico--wa { color: var(--wa); border-color: var(--wa); }
+
+  .ct__label { color: var(--steel-400); font-size: 0.625rem; letter-spacing: 0.16em; }
+  .ct__value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .ct__card--main .ct__value { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  .ct__value--sm { font-size: 1.0625rem; letter-spacing: -0.012em; word-break: break-word; }
+
+  .ct__hint {
+    margin-top: 0.35rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--steel-400);
+  }
+
+  .ct__go {
+    position: absolute;
+    top: clamp(1.35rem, 2.6vw, 1.9rem);
+    right: clamp(1.35rem, 2.6vw, 1.9rem);
+    color: var(--steel-400);
+    transition: transform var(--t-base) var(--ease), color var(--t-base) var(--ease);
+  }
+  a.ct__card:hover .ct__go { transform: translateX(4px); color: var(--red-text); }
+</style>
