@@ -4,3 +4,4 @@ qa/
 .astro/
 .DS_Store
 *.log
+qa-live/
