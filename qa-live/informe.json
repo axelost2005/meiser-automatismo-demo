@@ -1,0 +1,90 @@
+{
+  "url": "https://axelost2005.github.io/meiser-automatismo-demo/",
+  "vistas": [
+    {
+      "vista": "movil-320",
+      "consola": [],
+      "peticionesFallidas": [],
+      "kbTransferidos": 482,
+      "scrollHorizontal": false,
+      "anchoDoc": 320,
+      "anchoVentana": 320,
+      "desbordes": [],
+      "tactilesChicos": []
+    },
+    {
+      "vista": "movil-390",
+      "consola": [],
+      "peticionesFallidas": [],
+      "kbTransferidos": 799,
+      "scrollHorizontal": false,
+      "anchoDoc": 390,
+      "anchoVentana": 390,
+      "desbordes": [],
+      "tactilesChicos": []
+    },
+    {
+      "vista": "tablet-768",
+      "consola": [],
+      "peticionesFallidas": [],
+      "kbTransferidos": 837,
+      "scrollHorizontal": false,
+      "anchoDoc": 768,
+      "anchoVentana": 768,
+      "desbordes": [],
+      "tactilesChicos": []
+    },
+    {
+      "vista": "desktop-1280",
+      "consola": [],
+      "peticionesFallidas": [],
+      "kbTransferidos": 482,
+      "scrollHorizontal": false,
+      "anchoDoc": 1280,
+      "anchoVentana": 1280,
+      "desbordes": [],
+      "tactilesChicos": []
+    },
+    {
+      "vista": "desktop-1680",
+      "consola": [],
+      "peticionesFallidas": [],
+      "kbTransferidos": 482,
+      "scrollHorizontal": false,
+      "anchoDoc": 1680,
+      "anchoVentana": 1680,
+      "desbordes": [],
+      "tactilesChicos": []
+    }
+  ],
+  "global": {
+    "titulo": "Meiser Automatismo | Portones y cortinas en Mar del Plata",
+    "h1": [
+      "Automatización y servicio técnico de portones y cortinas"
+    ],
+    "saltosDeNivel": [],
+    "imagenesSinAlt": [],
+    "enlacesSinTexto": 0,
+    "anclasRotas": [],
+    "enlacesWhatsApp": 19,
+    "whatsappNumerosDistintos": [
+      "5492236886748"
+    ],
+    "whatsappSinTexto": 0,
+    "botonesSinTipo": 0,
+    "langHtml": "es-AR",
+    "metaDescripcion": "Automatización y servicio técnico de portones automáticos, cortinas metálicas y domiciliarias en Mar del Plata. Electricidad, herrería y taller de electrónica propio. Consultá por WhatsApp.",
+    "ogImage": "https://axelost2005.github.io/meiser-automatismo-demo/og-meiser-automatismo.jpg",
+    "canonical": "https://axelost2005.github.io/meiser-automatismo-demo",
+    "jsonLd": [
+      "HomeAndConstructionBusiness",
+      "FAQPage"
+    ],
+    "landmarks": {
+      "header": 1,
+      "main": 1,
+      "footer": 1,
+      "nav": 3
+    }
+  }
+}

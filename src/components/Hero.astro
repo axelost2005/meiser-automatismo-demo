@@ -145,6 +145,17 @@ const pilares = [
     .hero__media { border: 0; border-left: 1px solid var(--line-strong); }
   }
 
+  /* Velo que funde la foto con el fondo del bloque de texto */
+  .hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgb(7 9 11 / 45%) 0%, transparent 26%),
+      linear-gradient(90deg, rgb(11 14 17 / 78%) 0%, rgb(11 14 17 / 12%) 30%, transparent 55%);
+  }
+
   .hero__img {
     width: 100%;
     height: 100%;

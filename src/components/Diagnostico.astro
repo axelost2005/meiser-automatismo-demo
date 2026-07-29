@@ -95,14 +95,32 @@ const css = componentes
     .diag__ui { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 2.5rem; }
   }
 
-  /* --- Lista de componentes --- */
+  /* --- Lista de componentes ---
+     En móvil es una tira horizontal deslizable: diez filas apiladas obligaban
+     a recorrer media pantalla antes de llegar al contenido. */
   .diag__tabs {
-    display: grid;
+    display: flex;
     gap: 0.4rem;
     border: 0;
     margin: 0;
-    padding: 0;
+    padding: 0 var(--gutter) 0.5rem;
+    margin-inline: calc(-1 * var(--gutter));
     min-inline-size: 0;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-700) transparent;
+  }
+  .diag__tabwrap { flex: none; scroll-snap-align: start; }
+
+  @media (min-width: 900px) {
+    .diag__tabs {
+      display: grid;
+      overflow: visible;
+      padding: 0;
+      margin-inline: 0;
+    }
+    .diag__tabwrap { flex: initial; }
   }
 
   .diag__tab {
@@ -110,6 +128,7 @@ const css = componentes
     align-items: center;
     gap: 0.8rem;
     min-height: 44px;
+    white-space: nowrap;
     padding: 0.6rem 0.9rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -151,7 +170,7 @@ const css = componentes
   /* Sin `:has()` se muestran todos: el contenido nunca queda inaccesible */
   @supports not selector(:has(*)) {
     .diag__panel { display: block; border-bottom: 1px solid var(--line); padding-bottom: 1.25rem; margin-bottom: 1.25rem; }
-    .diag__tabs { display: none; }
+    .diag__tabs { display: none !important; }
   }
 
   .diag__sintoma {
